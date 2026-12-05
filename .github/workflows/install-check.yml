@@ -41,14 +41,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          repo=Fountech-ai-Limited/timewitness
+          repo=luxlava/timewitness
           tag=$(gh api "repos/$repo/releases/latest" --jq .tag_name)
           [ -n "$tag" ] || { echo "::error::No latest release of $repo"; exit 1; }
 
           # The line, word for word, off the README at that release. Exactly one is allowed, because
           # two would mean the README tells a stranger two different things.
           lines=$(curl -sSfL "https://raw.githubusercontent.com/$repo/$tag/README.md" \
-            | grep -E '^[[:space:]]*- uses: Fountech-ai-Limited/timewitness@[^[:space:]]+[[:space:]]*$' \
+            | grep -E '^[[:space:]]*- uses: luxlava/timewitness@[^[:space:]]+[[:space:]]*$' \
             | sed -E 's/^[[:space:]]*- uses: //; s/[[:space:]]+$//' | sort -u || true)
           if [ "$(printf '%s\n' "$lines" | grep -c . || true)" != 1 ]; then
             echo "::error::The README at $tag does not give exactly one install line: [$lines]"
@@ -196,7 +196,7 @@ jobs:
 
       - name: Build the verifier from the public source at the same release, with no token
         run: |
-          git clone --depth 1 --branch "$TAG" https://github.com/Fountech-ai-Limited/timewitness.git verifier-src
+          git clone --depth 1 --branch "$TAG" https://github.com/luxlava/timewitness.git verifier-src
           git -C verifier-src rev-parse HEAD
           cargo build --release --manifest-path verifier-src/Cargo.toml --bin timewitness
 
