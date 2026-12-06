@@ -136,6 +136,10 @@ jobs:
           cat .install/action.yml
 
       - uses: ./.install
+        # A token of ours, for the app to count this receipt as one of our own checks rather than a
+        # stranger's. Only a release whose Action reads it sends it, and it is never printed.
+        env:
+          TIMEWITNESS_PUBLISH_TOKEN: ${{ secrets.TW_OURS_TOKEN }}
 
       # The same line again with the statement named, which is how the README says the receipt goes
       # into provenance that already ships. An action of its own, so the first stays the README's
@@ -160,6 +164,10 @@ jobs:
           cat .provenance/action.yml
 
       - uses: ./.provenance
+        # A token of ours, for the app to count this receipt as one of our own checks rather than a
+        # stranger's. Only a release whose Action reads it sends it, and it is never printed.
+        env:
+          TIMEWITNESS_PUBLISH_TOKEN: ${{ secrets.TW_OURS_TOKEN }}
 
       - name: Release the archive and its receipt
         env:
